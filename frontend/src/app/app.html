@@ -1,0 +1,931 @@
+<div class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 font-sans flex flex-col">
+  <!-- Top Scripture & Director Bar -->
+  <div class="bg-blue-950 text-white text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <p class="italic text-sky-200">"Go therefore and make disciples of all nations..." — Matthew 28:19</p>
+      <div class="flex items-center gap-4">
+        <span>Director: <strong>Rev. Bhaskar Gershom Pandiri</strong></span>
+        <a href="https://wa.me/919848902161" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 px-2.5 py-0.5 rounded text-white font-medium">
+          WhatsApp: 9848902161
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Premium Navbar -->
+  <header class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 backdrop-blur-md border-b border-amber-400/30 sticky top-0 z-40 shadow-lg shadow-blue-950/20">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex justify-between items-center gap-4">
+      <button (click)="navigateTo('home')" class="flex items-center gap-3 text-left cursor-pointer group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-md group-hover:scale-105 transition">
+          JG
+        </div>
+        <div>
+          <div class="text-base md:text-lg font-extrabold tracking-wide text-white leading-none">
+            JOSHUA GENERATION ACADEMY
+          </div>
+          <div class="text-[11px] font-semibold tracking-widest text-amber-300 uppercase mt-1">
+            Andreas Discipleship Training Program
+          </div>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+        <button (click)="navigateTo('home')"
+          [class]="activeSection() === 'home' ? 'text-amber-300 border-b-2 border-amber-400 pb-1 cursor-pointer' : 'text-slate-200 hover:text-amber-300 transition cursor-pointer'">
+          Home
+        </button>
+        <button (click)="navigateTo('services')"
+          [class]="activeSection() === 'services' ? 'text-amber-300 border-b-2 border-amber-400 pb-1 cursor-pointer' : 'text-slate-200 hover:text-amber-300 transition cursor-pointer'">
+          Services
+        </button>
+        <button (click)="navigateTo('about')"
+          [class]="activeSection() === 'about' ? 'text-amber-300 border-b-2 border-amber-400 pb-1 cursor-pointer' : 'text-slate-200 hover:text-amber-300 transition cursor-pointer'">
+          About
+        </button>
+        <button (click)="navigateTo('live')"
+          [class]="activeSection() === 'live' ? 'text-amber-300 border-b-2 border-amber-400 pb-1 cursor-pointer' : 'text-slate-200 hover:text-amber-300 transition cursor-pointer'">
+          Live Classes
+        </button>
+        <button (click)="navigateTo('prayer')"
+          [class]="activeSection() === 'prayer' ? 'text-amber-300 border-b-2 border-amber-400 pb-1 cursor-pointer' : 'text-slate-200 hover:text-amber-300 transition cursor-pointer'">
+          Prayer Request
+        </button>
+        <button (click)="navigateTo('contact')"
+          [class]="activeSection() === 'contact' ? 'text-amber-300 border-b-2 border-amber-400 pb-1 cursor-pointer' : 'text-slate-200 hover:text-amber-300 transition cursor-pointer'">
+          Contact
+        </button>
+        <button (click)="navigateTo('admin')"
+          [class]="activeSection() === 'admin' ? 'text-amber-300 border-b-2 border-amber-400 pb-1 cursor-pointer' : 'text-slate-200 hover:text-amber-300 transition cursor-pointer'">
+          Admin
+        </button>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-3">
+        @if (currentUser()) {
+          <span class="text-xs font-bold text-amber-300 bg-white/10 px-3 py-2 rounded-xl">
+            {{ currentUser()?.fullName }}
+          </span>
+          <button (click)="logoutUser()"
+            class="px-4 py-2 text-sm font-semibold text-white border border-white/25 rounded-xl hover:bg-white/10 transition cursor-pointer">
+            Logout
+          </button>
+        } @else {
+          <button (click)="openAuth('login')"
+            class="px-4 py-2 text-sm font-semibold text-white border border-white/25 rounded-xl hover:bg-white/10 transition cursor-pointer">
+            Login
+          </button>
+          <button (click)="openAuth('register')"
+            class="px-5 py-2 text-sm font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 rounded-xl hover:from-amber-300 hover:to-yellow-400 transition shadow-md shadow-amber-500/20 cursor-pointer">
+            Registration
+          </button>
+        }
+      </div>
+
+      <button (click)="mobileMenuOpen.set(!mobileMenuOpen())"
+        class="lg:hidden px-3.5 py-2 rounded-xl border border-white/20 text-sm font-bold text-amber-300 hover:bg-white/10">
+        {{ mobileMenuOpen() ? 'Close' : 'Menu' }}
+      </button>
+    </div>
+
+    @if (mobileMenuOpen()) {
+      <div class="lg:hidden bg-slate-950/95 border-t border-white/10 px-4 py-4 space-y-3 text-sm font-semibold text-slate-200">
+        <button (click)="navigateTo('home')" class="block w-full text-left py-1.5 hover:text-amber-300">Home</button>
+        <button (click)="navigateTo('services')" class="block w-full text-left py-1.5 hover:text-amber-300">Services</button>
+        <button (click)="navigateTo('about')" class="block w-full text-left py-1.5 hover:text-amber-300">About</button>
+        <button (click)="navigateTo('live')" class="block w-full text-left py-1.5 hover:text-amber-300">Live Classes</button>
+        <button (click)="navigateTo('prayer')" class="block w-full text-left py-1.5 hover:text-amber-300">Prayer Request</button>
+        <button (click)="navigateTo('contact')" class="block w-full text-left py-1.5 hover:text-amber-300">Contact</button>
+        <button (click)="navigateTo('admin')" class="block w-full text-left py-1.5 hover:text-amber-300">Admin</button>
+        <div class="pt-3 border-t border-white/10 flex gap-3">
+          @if (currentUser()) {
+            <button (click)="logoutUser()" class="flex-1 py-2 rounded-xl border border-white/25 text-white font-bold">
+              Logout ({{ currentUser()?.fullName }})
+            </button>
+          } @else {
+            <button (click)="openAuth('login')" class="flex-1 py-2 rounded-xl border border-white/25 text-white font-bold">Login</button>
+            <button (click)="openAuth('register')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-bold">Registration</button>
+          }
+        </div>
+      </div>
+    }
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- HOME SECTION -->
+    @if (activeSection() === 'home') {
+      <!-- Top Split Section: Left = Video, Right = Training Classes Carousel -->
+      <section class="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white py-5 md:py-6 px-4 border-b border-amber-400/30">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <!-- Section 1 (Left): Training Video -->
+          <div class="bg-slate-900/80 border border-white/15 rounded-2xl p-4 shadow-xl space-y-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-300">
+                Featured Video
+              </span>
+              <span class="text-xs text-slate-300">Andreas Discipleship Training</span>
+            </div>
+
+            @for (vid of mediaVideos; track vid.src) {
+              <div class="space-y-2.5">
+                <div class="bg-black rounded-xl overflow-hidden border border-white/10">
+                  <video
+                    [src]="vid.src"
+                    controls
+                    preload="metadata"
+                    class="w-full h-56 md:h-64 object-cover"
+                  >
+                    <span class="te-bold text-white">మీ బ్రౌజర్ వీడియో ప్లేయర్‌ను సపోర్ట్ చేయడం లేదు.</span>
+                  </video>
+                </div>
+                <div>
+                  <h2 class="text-base md:text-lg font-extrabold text-white">{{ vid.title }}</h2>
+                  <p class="text-xs md:text-sm text-slate-300">{{ vid.subtitle }}</p>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Section 2 (Right): Training Classes Carousel -->
+          <div class="bg-white text-slate-900 rounded-2xl p-4 shadow-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-700">
+                  Training Classes
+                </span>
+                <h2 class="text-lg md:text-xl font-extrabold text-blue-950 mt-0.5">
+                  CLASSROOM & DISCIPLESHIP GALLERY
+                </h2>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                {{ currentSlide() + 1 }} / {{ trainingImages.length }}
+              </span>
+            </div>
+
+            @if (trainingImages.length > 0) {
+              <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-950">
+                <img
+                  [src]="trainingImages[currentSlide()].src"
+                  [alt]="trainingImages[currentSlide()].alt"
+                  class="w-full h-56 md:h-64 object-cover"
+                />
+
+                <!-- Prev / Next Buttons -->
+                <button
+                  type="button"
+                  (click)="prevSlide()"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/75 hover:bg-slate-950 text-white font-bold flex items-center justify-center shadow cursor-pointer"
+                  aria-label="Previous slide"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  (click)="nextSlide()"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/75 hover:bg-slate-950 text-white font-bold flex items-center justify-center shadow cursor-pointer"
+                  aria-label="Next slide"
+                >
+                  ›
+                </button>
+
+                <!-- Caption & Dots Bar -->
+                <div class="bg-slate-900/90 text-white px-4 py-2 flex items-center justify-between gap-2">
+                  <p class="text-xs md:text-sm font-bold">{{ trainingImages[currentSlide()].caption }}</p>
+                  <div class="flex items-center gap-1.5">
+                    @for (img of trainingImages; track img.src; let i = $index) {
+                      <button
+                        type="button"
+                        (click)="goToSlide(i)"
+                        [class]="currentSlide() === i ? 'w-2.5 h-2.5 rounded-full bg-amber-400 cursor-pointer' : 'w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 cursor-pointer'"
+                        [attr.aria-label]="'Slide ' + (i + 1)"
+                      ></button>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero & Director Banner -->
+      <section class="relative bg-gradient-to-br from-sky-50 via-white to-blue-100 py-14 md:py-20 px-4 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <span class="inline-block bg-teal-100 text-teal-900 text-xs font-bold px-3 py-1 rounded-full tracking-wide uppercase">
+              To Listen | To Follow | To Proclaim | To Bring Along
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black text-blue-950 leading-tight">
+              A JOURNEY OF DISCIPLESHIP
+            </h1>
+            <p class="text-xl md:text-2xl font-semibold text-teal-700">
+              Growing in Christ. Living on Mission.
+            </p>
+            <p class="text-slate-600 text-base md:text-lg leading-relaxed">
+              Discipleship is not an event; it is a journey. Let's walk together in four intentional steps that transform our hearts, shape our lives, and impact the world.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#apply" class="bg-blue-950 hover:bg-blue-900 text-white font-bold px-6 py-3 rounded-xl shadow transition">
+                Join Training Program
+              </a>
+              <button (click)="navigateTo('live')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl shadow transition cursor-pointer">
+                Live Bible Classes
+              </button>
+              <button (click)="navigateTo('prayer')" class="bg-white hover:bg-slate-100 text-blue-950 border border-slate-300 font-bold px-6 py-3 rounded-xl transition cursor-pointer">
+                Submit Prayer Request
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-5">
+            <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-100 text-center space-y-4">
+              <img
+                src="/images/director.jpeg"
+                alt="Rev. Bhaskar Gershom Pandiri"
+                class="w-28 h-28 mx-auto rounded-full object-cover border-4 border-amber-400 shadow-md"
+              />
+              <div>
+                <p class="text-xs uppercase tracking-widest text-teal-700 font-bold">Program Director</p>
+                <h2 class="text-xl font-extrabold text-blue-950 mt-1">Rev. Bhaskar Gershom Pandiri</h2>
+                <p class="text-sm text-slate-500 mt-1">Joshua Generation Academy</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap justify-center gap-2 text-xs font-semibold">
+                <a href="https://wa.me/919848902161" target="_blank" class="px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-700">
+                  WhatsApp: 9848902161
+                </a>
+                <span class="px-3.5 py-2 rounded-lg bg-blue-50 text-blue-800">
+                  FB: bhaskar gershom
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Steps Journey -->
+      <section class="py-16 px-4 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 tracking-tight">OUR DISCIPLESHIP JOURNEY</h2>
+          <p class="text-slate-600 mt-2">Four intentional steps to grow as disciples who make disciples</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          @for (item of journeySteps; track item.step) {
+            <div class="rounded-2xl bg-gradient-to-b {{ item.color }} text-white p-6 shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="w-10 h-10 rounded-full bg-white text-blue-950 font-black text-base flex items-center justify-center mb-4 shadow">
+                  {{ item.step }}
+                </div>
+                <h3 class="text-xl font-extrabold tracking-wide">{{ item.title }}</h3>
+                <p class="text-xs font-bold tracking-widest text-white/85 uppercase mt-1">{{ item.subtitle }}</p>
+                <p class="text-sm text-white/95 leading-relaxed mt-3">{{ item.description }}</p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-white/20">
+                <span class="inline-block bg-white text-blue-950 text-xs font-bold px-3 py-1 rounded-full">
+                  {{ item.verse }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Admission Form -->
+      <section id="apply" class="py-16 px-4 max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-8 md:p-10">
+          <div class="text-center mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Admissions Open</span>
+            <h2 class="text-3xl font-extrabold text-blue-950 mt-1">Enroll in Andreas Discipleship Training</h2>
+            <p class="te-sub text-slate-600 mt-2">
+              మీ వివరాలు నమోదు చేయండి — మా బృందం మిమ్మల్ని సంప్రదిస్తుంది.
+            </p>
+          </div>
+
+          @if (submitSuccess()) {
+            <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 te-bold">
+              {{ submitSuccess() }}
+            </div>
+          }
+          @if (submitError()) {
+            <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 te-bold">
+              {{ submitError() }}
+            </div>
+          }
+
+          <form (ngSubmit)="onSubmit()" class="space-y-5">
+            <div class="grid md:grid-cols-2 gap-5">
+              <div>
+                <label class="block te-sub text-slate-800 mb-1">
+                  Full Name <span class="te-bold text-blue-950">(పూర్తి పేరు)</span> *
+                </label>
+                <input type="text" [(ngModel)]="formData.fullName" name="fullName" required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+              <div>
+                <label class="block te-sub text-slate-800 mb-1">Phone / WhatsApp *</label>
+                <input type="text" [(ngModel)]="formData.phone" name="phone" required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+              <div>
+                <label class="block te-sub text-slate-800 mb-1">
+                  Email <span class="te-bold text-slate-700">(ఐచ్ఛికం)</span>
+                </label>
+                <input type="email" [(ngModel)]="formData.email" name="email"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+              <div>
+                <label class="block te-sub text-slate-800 mb-1">
+                  City / Town <span class="te-bold text-blue-950">(ఊరు)</span> *
+                </label>
+                <input type="text" [(ngModel)]="formData.city" name="city" required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+              <div>
+                <label class="block te-sub text-slate-800 mb-1">Local Church Name *</label>
+                <input type="text" [(ngModel)]="formData.churchName" name="churchName" required
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+              <div>
+                <label class="block te-sub text-slate-800 mb-1">
+                  Pastor Name <span class="te-bold text-slate-700">(రిఫరెన్స్)</span>
+                </label>
+                <input type="text" [(ngModel)]="formData.pastorName" name="pastorName"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Preferred Training Mode</label>
+              <select [(ngModel)]="formData.mode" name="mode"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white">
+                <option value="Online">Online</option>
+                <option value="Campus">Campus</option>
+                <option value="Weekend">Weekend</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Why do you want to join this Discipleship Program? *</label>
+              <textarea [(ngModel)]="formData.motivation" name="motivation" rows="3" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            </div>
+
+            <button type="submit" [disabled]="isSubmitting()"
+              class="w-full bg-blue-950 hover:bg-blue-900 disabled:opacity-60 text-white font-bold py-3.5 rounded-xl shadow-lg transition cursor-pointer">
+              {{ isSubmitting() ? 'Submitting...' : 'Submit Application' }}
+            </button>
+          </form>
+        </div>
+      </section>
+    }
+
+    <!-- SERVICES SECTION -->
+    @if (activeSection() === 'services') {
+      <section class="py-16 px-4 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-extrabold text-blue-950 text-center mb-10">Our Training & Ministry Services</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          @for (srv of servicesList; track srv.title) {
+            <div class="bg-white p-7 rounded-2xl shadow border border-slate-200 space-y-3">
+              <h3 class="text-xl font-bold text-blue-950">{{ srv.title }}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{{ srv.desc }}</p>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ABOUT SECTION -->
+    @if (activeSection() === 'about') {
+      <section class="py-16 px-4 max-w-4xl mx-auto">
+        <div class="bg-white p-8 md:p-10 rounded-3xl shadow border border-slate-200 space-y-5">
+          <h2 class="text-3xl font-extrabold text-blue-950">About Joshua Generation Academy</h2>
+          <p class="text-slate-700 leading-relaxed">
+            <strong>Andreas Discipleship Training Program</strong> focuses on growing in Christ and living on mission through four intentional steps: <strong>To Listen, To Follow, To Proclaim, and To Bring Along</strong>.
+          </p>
+          <p class="text-slate-700 leading-relaxed">
+            Together we aim to <strong>Grow in Faith, Build Strong Relationships, Impact Our Communities, and Advance God's Kingdom</strong> under the guidance of Director <strong>Rev. Bhaskar Gershom Pandiri</strong>.
+          </p>
+        </div>
+      </section>
+    }
+
+    <!-- LIVE BIBLE CLASSES SECTION -->
+    @if (activeSection() === 'live') {
+      <section class="py-14 px-4 max-w-6xl mx-auto space-y-8">
+        <div class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white rounded-3xl p-7 md:p-9 shadow-xl border border-amber-400/30 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 text-amber-300">
+              Online Bible Training
+            </span>
+            <h2 class="text-3xl md:text-4xl font-black tracking-tight">
+              LIVE BIBLE CLASSES
+            </h2>
+            <p class="te-sub text-slate-200">
+              లైవ్ బైబిల్ శిక్షణ తరగతుల షెడ్యూల్, జాయిన్ లింక్, మరియు స్టడీ నోట్స్ ఇక్కడ చూడండి.
+            </p>
+          </div>
+
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs md:text-sm space-y-1">
+            @if (currentUser()) {
+              <p class="font-bold text-amber-300">Student Logged In</p>
+              <p class="text-white font-semibold">{{ currentUser()?.fullName }}</p>
+              <p class="te-sub text-slate-200">మీరు నేరుగా Live Class లింక్ ఓపెన్ చేయవచ్చు.</p>
+            } @else {
+              <p class="font-bold text-amber-300">Login Required for Direct Access</p>
+              <p class="te-sub text-slate-200">లైవ్ క్లాస్ లింక్ ఓపెన్ చేయడానికి ముందు Login అవ్వండి.</p>
+              <button type="button" (click)="openAuth('login')"
+                class="mt-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">
+                Login Now
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Schedule & Join Cards -->
+        <div class="grid md:grid-cols-2 gap-6">
+          @for (session of liveSessions(); track session.sessionKey) {
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                    {{ session.platform }}
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                    {{ session.status }}
+                  </span>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-blue-950 leading-snug">
+                  {{ session.title }}
+                </h3>
+                <p class="text-sm font-semibold text-slate-600">
+                  Instructor: <span class="text-blue-950">{{ session.instructor }}</span>
+                </p>
+                <p class="te-bold text-teal-800">
+                  Schedule: {{ session.schedule }}
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                @if (currentUser()) {
+                  <a [href]="session.joinUrl" target="_blank" rel="noopener noreferrer"
+                    class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition">
+                    Join Live Class
+                  </a>
+                } @else {
+                  <button type="button" (click)="openAuth('login')"
+                    class="px-5 py-2.5 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-bold text-sm shadow transition cursor-pointer">
+                    Login to Join
+                  </button>
+                }
+
+                <button type="button" (click)="selectedLiveNotes.set(session.notes)"
+                  class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-blue-950 font-bold text-sm transition cursor-pointer">
+                  View Notes
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Study Notes Box -->
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-7 md:p-8 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xl md:text-2xl font-extrabold text-blue-950">
+              Class Study Notes & Preparation
+            </h3>
+            <span class="te-bold text-teal-800">అధ్యయన నోట్స్</span>
+          </div>
+          <p class="text-sm md:text-base text-slate-700 leading-relaxed whitespace-pre-line">
+            {{ selectedLiveNotes() }}
+          </p>
+        </div>
+      </section>
+    }
+
+    <!-- PRAYER REQUEST SECTION -->
+    @if (activeSection() === 'prayer') {
+      <section class="py-16 px-4 max-w-2xl mx-auto">
+        <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-200">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950 mb-2">Prayer Request</h2>
+          <p class="te-sub text-slate-600 mb-6">
+            మీ ప్రార్థన అవసరాలను మాతో పంచుకోండి — మేము మీ కోసం ప్రార్థిస్తాము.
+          </p>
+
+          @if (prayerSubmitted()) {
+            <div class="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 te-bold">
+              మీ ప్రార్థన విన్నపం అందింది. దేవుడు మీకు తోడై ఉండును గాక!
+            </div>
+          }
+
+          <form (ngSubmit)="submitPrayer()" class="space-y-4">
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Your Name *</label>
+              <input type="text" [(ngModel)]="prayerForm.name" name="prayerName" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Phone / WhatsApp</label>
+              <input type="text" [(ngModel)]="prayerForm.phone" name="prayerPhone"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Prayer Request *</label>
+              <textarea [(ngModel)]="prayerForm.request" name="prayerRequest" rows="4" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-3 rounded-xl shadow cursor-pointer">
+              Send Prayer Request
+            </button>
+          </form>
+        </div>
+      </section>
+    }
+
+    <!-- CONTACT SECTION -->
+    @if (activeSection() === 'contact') {
+      <section class="py-16 px-4 max-w-3xl mx-auto">
+        <div class="bg-white p-8 md:p-10 rounded-3xl shadow border border-slate-200 space-y-4">
+          <h2 class="text-3xl font-extrabold text-blue-950">Contact Us</h2>
+          <p class="text-slate-700"><strong>Academy:</strong> Joshua Generation Academy — Andreas Discipleship Training Program</p>
+          <p class="text-slate-700"><strong>Director:</strong> Rev. Bhaskar Gershom Pandiri</p>
+          <p class="text-slate-700"><strong>WhatsApp:</strong> <a href="https://wa.me/919848902161" target="_blank" class="text-emerald-700 font-bold underline">9848902161</a></p>
+          <p class="text-slate-700"><strong>Facebook:</strong> bhaskar gershom</p>
+        </div>
+      </section>
+    }
+
+    <!-- ADMIN DASHBOARD SECTION -->
+    @if (activeSection() === 'admin') {
+      <section class="py-12 px-4 max-w-7xl mx-auto">
+        @if (!isAdminLoggedIn()) {
+          <div class="max-w-md mx-auto bg-white p-8 rounded-3xl shadow-xl border border-slate-200 space-y-4">
+            <h2 class="text-2xl font-extrabold text-blue-950">Admin Dashboard Login</h2>
+            <p class="te-sub text-slate-600">
+              Discipleship Applications మరియు Prayer Requests చూడటానికి Admin PIN ఎంటర్ చేయండి.
+            </p>
+            @if (adminError()) {
+              <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 te-bold">
+                {{ adminError() }}
+              </div>
+            }
+            <input type="password" [(ngModel)]="adminPinInput" name="adminPin" placeholder="Enter PIN (default: 1234)"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <button type="button" (click)="unlockAdmin()"
+              class="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-3 rounded-xl shadow cursor-pointer">
+              Open Dashboard
+            </button>
+          </div>
+        } @else {
+          <div class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-blue-950">Academy Admin Dashboard</h2>
+                <p class="text-sm text-slate-500">Submitted Discipleship Training Applications, Prayer Requests & Live Classes</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" (click)="loadAdminData()"
+                  class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm cursor-pointer">
+                  Refresh Data
+                </button>
+                <button type="button" (click)="isAdminLoggedIn.set(false)"
+                  class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer">
+                  Lock
+                </button>
+              </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-blue-950 text-white p-5 rounded-2xl shadow">
+                <p class="text-xs uppercase tracking-wider text-sky-200 font-bold">Total Applications</p>
+                <p class="text-3xl font-black mt-1">{{ applicationsList().length }}</p>
+              </div>
+              <div class="bg-teal-700 text-white p-5 rounded-2xl shadow">
+                <p class="text-xs uppercase tracking-wider text-teal-100 font-bold">Total Prayer Requests</p>
+                <p class="text-3xl font-black mt-1">{{ prayersList().length }}</p>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-3">
+              <button type="button" (click)="activeAdminTab.set('applications')"
+                [class]="activeAdminTab() === 'applications' ? 'px-5 py-2.5 rounded-xl bg-blue-950 text-white font-bold text-sm cursor-pointer' : 'px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm cursor-pointer'">
+                Applications ({{ applicationsList().length }})
+              </button>
+              <button type="button" (click)="activeAdminTab.set('prayers')"
+                [class]="activeAdminTab() === 'prayers' ? 'px-5 py-2.5 rounded-xl bg-blue-950 text-white font-bold text-sm cursor-pointer' : 'px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm cursor-pointer'">
+                Prayer Requests ({{ prayersList().length }})
+              </button>
+              <button type="button" (click)="activeAdminTab.set('live')"
+                [class]="activeAdminTab() === 'live' ? 'px-5 py-2.5 rounded-xl bg-blue-950 text-white font-bold text-sm cursor-pointer' : 'px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-sm cursor-pointer'">
+                Live Class Manager
+              </button>
+            </div>
+
+            @if (loadingAdmin()) {
+              <p class="text-sm font-semibold text-slate-600">Loading records from server...</p>
+            }
+
+            <!-- Applications Tab -->
+            @if (activeAdminTab() === 'applications') {
+              <div class="bg-white rounded-2xl shadow border border-slate-200 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead class="bg-slate-100 text-blue-950 font-bold border-b border-slate-200">
+                    <tr>
+                      <th class="p-3.5">Full Name</th>
+                      <th class="p-3.5">Phone</th>
+                      <th class="p-3.5">City</th>
+                      <th class="p-3.5">Church</th>
+                      <th class="p-3.5">Mode</th>
+                      <th class="p-3.5">Motivation</th>
+                      <th class="p-3.5">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    @for (appItem of applicationsList(); track appItem._id || $index) {
+                      <tr class="hover:bg-slate-50">
+                        <td class="p-3.5 font-bold text-blue-950">{{ appItem.fullName }}</td>
+                        <td class="p-3.5">{{ appItem.phone }}</td>
+                        <td class="p-3.5">{{ appItem.city }}</td>
+                        <td class="p-3.5">{{ appItem.churchName }}</td>
+                        <td class="p-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-800">{{ appItem.mode }}</span></td>
+                        <td class="p-3.5 max-w-xs">{{ appItem.motivation }}</td>
+                        <td class="p-3.5">
+                          @if (appItem._id) {
+                            <button type="button" (click)="deleteApp(appItem._id)"
+                              class="px-3 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs cursor-pointer">
+                              Delete
+                            </button>
+                          }
+                        </td>
+                      </tr>
+                    } @empty {
+                      <tr>
+                        <td colspan="7" class="p-6 text-center text-slate-500">No applications found.</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+
+            <!-- Prayers Tab -->
+            @if (activeAdminTab() === 'prayers') {
+              <div class="grid md:grid-cols-2 gap-4">
+                @for (pItem of prayersList(); track pItem._id || $index) {
+                  <div class="bg-white p-5 rounded-2xl shadow border border-slate-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="font-extrabold text-blue-950">{{ pItem.name }}</h3>
+                      <span class="text-xs font-semibold text-slate-500">{{ pItem.phone || 'No Phone' }}</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">{{ pItem.request }}</p>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                      <span
+                        [class]="pItem.status === 'Prayed'
+                          ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+                          : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900'">
+                        {{ pItem.status || 'New' }}
+                      </span>
+
+                      @if (pItem.status !== 'Prayed' && pItem._id) {
+                        <button
+                          type="button"
+                          (click)="markAsPrayed(pItem._id)"
+                          class="text-xs font-bold px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-600 text-white cursor-pointer">
+                          Mark as Prayed
+                        </button>
+                      }
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="bg-white p-6 rounded-2xl shadow border border-slate-200 text-center text-slate-500 col-span-2">
+                    No prayer requests found.
+                  </div>
+                }
+              </div>
+            }
+
+            <!-- Live Class Manager Tab -->
+            @if (activeAdminTab() === 'live') {
+              <div class="bg-white rounded-2xl shadow border border-slate-200 p-6 md:p-8 space-y-5 max-w-3xl">
+                <div>
+                  <h3 class="text-xl md:text-2xl font-extrabold text-blue-950">Update Live Bible Class</h3>
+                  <p class="te-sub text-slate-600 mt-1">
+                    లైవ్ క్లాస్ షెడ్యూల్, జాయిన్ లింక్, మరియు స్టడీ నోట్స్ ఇక్కడ నుండి అప్‌డేట్ చేయండి.
+                  </p>
+                </div>
+
+                @if (liveSavedMessage()) {
+                  <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 te-bold">
+                    {{ liveSavedMessage() }}
+                  </div>
+                }
+
+                <form (ngSubmit)="saveLiveSessionUpdate()" class="space-y-4">
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block te-sub text-slate-800 mb-1">Select Class Session</label>
+                      <select
+                        [ngModel]="editingSessionId"
+                        (ngModelChange)="selectSessionForEdit($event)"
+                        name="sessionSelect"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white">
+                       @for (s of liveSessions(); track s.sessionKey) {
+                          <option [value]="s.sessionKey">{{ s.title }}</option>
+                        }
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block te-sub text-slate-800 mb-1">Class Status</label>
+                      <select [(ngModel)]="liveEditorForm.status" name="liveStatus"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white">
+                        <option value="Live Now">Live Now</option>
+                        <option value="Live Soon">Live Soon</option>
+                        <option value="Upcoming">Upcoming</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block te-sub text-slate-800 mb-1">Class Topic / Title</label>
+                    <input type="text" [(ngModel)]="liveEditorForm.title" name="liveTitle" required
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+                  </div>
+
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block te-sub text-slate-800 mb-1">Schedule (Day & Time)</label>
+                      <input type="text" [(ngModel)]="liveEditorForm.schedule" name="liveSchedule" required
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+                    </div>
+                    <div>
+                      <label class="block te-sub text-slate-800 mb-1">Join Link (Zoom / Meet / YouTube)</label>
+                      <input type="url" [(ngModel)]="liveEditorForm.joinUrl" name="liveJoinUrl" required
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block te-sub text-slate-800 mb-1">Class Notes & Preparation</label>
+                    <textarea [(ngModel)]="liveEditorForm.notes" name="liveNotes" rows="4" required
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300"></textarea>
+                  </div>
+
+                  <button type="submit"
+                    class="px-6 py-3 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-bold shadow cursor-pointer">
+                    Save Live Class Details
+                  </button>
+                </form>
+<!-- Add New Live Session Form -->
+                <div class="pt-6 border-t border-slate-200 space-y-4">
+                  <div>
+                    <h4 class="text-lg md:text-xl font-extrabold text-blue-950">Add New Live Bible Class</h4>
+                    <p class="te-sub text-slate-600 mt-0.5">
+                      కొత్త లైవ్ క్లాస్ వివరాలను నమోదు చేసి MongoDB లో సేవ్ చేయండి.
+                    </p>
+                  </div>
+
+                  <form (ngSubmit)="createNewLiveSession()" class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block te-sub text-slate-800 mb-1">New Class Title *</label>
+                        <input type="text" [(ngModel)]="newSessionForm.title" name="newLiveTitle" required
+                          class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+                      </div>
+                      <div>
+                        <label class="block te-sub text-slate-800 mb-1">Platform</label>
+                        <input type="text" [(ngModel)]="newSessionForm.platform" name="newLivePlatform"
+                          class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+                      </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4">
+                      <div>
+                        <label class="block te-sub text-slate-800 mb-1">Schedule *</label>
+                        <input type="text" [(ngModel)]="newSessionForm.schedule" name="newLiveSchedule" required
+                          class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+                      </div>
+                      <div>
+                        <label class="block te-sub text-slate-800 mb-1">Join Link *</label>
+                        <input type="url" [(ngModel)]="newSessionForm.joinUrl" name="newLiveJoinUrl" required
+                          class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+                      </div>
+                      <div>
+                        <label class="block te-sub text-slate-800 mb-1">Status</label>
+                        <select [(ngModel)]="newSessionForm.status" name="newLiveStatus"
+                          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white">
+                          <option value="Live Now">Live Now</option>
+                          <option value="Live Soon">Live Soon</option>
+                          <option value="Upcoming">Upcoming</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block te-sub text-slate-800 mb-1">Class Notes & Preparation *</label>
+                      <textarea [(ngModel)]="newSessionForm.notes" name="newLiveNotes" rows="3" required
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300"></textarea>
+                    </div>
+
+                    <button type="submit" [disabled]="creatingSession()"
+                      class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-bold shadow cursor-pointer">
+                      {{ creatingSession() ? 'Saving...' : 'Create Live Session' }}
+                    </button>
+                  </form>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+      </section>
+    }
+  </main>
+
+  <!-- Login / Registration Modal -->
+  @if (authModal()) {
+    <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 relative">
+        <button (click)="closeAuth()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+
+        @if (authError()) {
+          <div class="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 te-bold">
+            {{ authError() }}
+          </div>
+        }
+
+        @if (authModal() === 'login') {
+          <h3 class="text-2xl font-extrabold text-blue-950 mb-1">Login</h3>
+          <p class="text-xs text-slate-500 mb-5">Joshua Generation Academy Portal</p>
+          <form (ngSubmit)="onLoginSubmit()" class="space-y-4">
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Email or Phone</label>
+              <input type="text" [(ngModel)]="loginForm.emailOrPhone" name="loginId" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Password</label>
+              <input type="password" [(ngModel)]="loginForm.password" name="loginPass" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <button type="submit" [disabled]="authLoading()"
+              class="w-full bg-blue-950 disabled:opacity-60 text-white font-bold py-3 rounded-xl cursor-pointer">
+              {{ authLoading() ? 'Logging in...' : 'Login' }}
+            </button>
+          </form>
+        }
+
+        @if (authModal() === 'register') {
+          <h3 class="text-2xl font-extrabold text-blue-950 mb-1">Registration</h3>
+          <p class="text-xs text-slate-500 mb-5">Create your Academy Account</p>
+          <form (ngSubmit)="onRegisterSubmit()" class="space-y-4">
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Full Name</label>
+              <input type="text" [(ngModel)]="registerForm.fullName" name="regName" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Phone / WhatsApp</label>
+              <input type="text" [(ngModel)]="registerForm.phone" name="regPhone" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Email</label>
+              <input type="email" [(ngModel)]="registerForm.email" name="regEmail" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <div>
+              <label class="block te-sub text-slate-800 mb-1">Password</label>
+              <input type="password" [(ngModel)]="registerForm.password" name="regPass" required
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+            </div>
+            <button type="submit" [disabled]="authLoading()"
+              class="w-full bg-blue-950 disabled:opacity-60 text-white font-bold py-3 rounded-xl cursor-pointer">
+              {{ authLoading() ? 'Registering...' : 'Register' }}
+            </button>
+          </form>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Footer -->
+  <footer class="bg-blue-950 text-white py-10 px-4 text-center space-y-2">
+    <p class="italic text-sky-200 text-lg font-medium">Be Part of the Journey. Be Part of the Mission.</p>
+    <p class="text-xs font-bold tracking-widest text-teal-300 uppercase">
+      LISTEN DEEPLY. FOLLOW FAITHFULLY. PROCLAIM BOLDLY. BRING OTHERS ALONG.
+    </p>
+    <p class="text-xs text-slate-300 pt-3">
+      JOSHUA GENERATION ACADEMY • Director: Rev. Bhaskar Gershom Pandiri • WhatsApp: 9848902161
+    </p>
+  </footer>
+</div>

@@ -1,0 +1,26 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+}
+
+.te-bold {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  font-size: 1rem; /* 16px */
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.te-sub {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  font-size: 0.95rem; /* ~15.2px */
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.te-heading {
+  font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif;
+  font-weight: 400; /* Ramabhadra సహజంగానే bold గా ఉంటుంది */
+  letter-spacing: 0.02em;
+}
