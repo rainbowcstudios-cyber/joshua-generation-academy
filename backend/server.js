@@ -14,12 +14,8 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://rainbowcstudios_db_user:ud1w8CTwGwU5r78H@cluster0.c5c0lkr.mongodb.net/joshua_academy?retryWrites=true&w=majority';
 
-const cors = require('cors');
 app.use(cors({
-  origin: [
-    'http://localhost:4200',
-    /\.vercel\.app$/
-  ],
+  origin: ['http://localhost:4200', /\.vercel\.app$/],
   credentials: true
 }));
 app.use(express.json());
